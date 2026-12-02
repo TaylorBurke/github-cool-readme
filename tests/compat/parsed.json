@@ -38,7 +38,8 @@
           "juca": 0
         },
         "other": false,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
@@ -47,7 +48,8 @@
         "pin": [],
         "hide": [
           "anuraghazra/github-readme-stats"
-        ]
+        ],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -104,14 +106,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -168,14 +172,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -232,14 +238,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -296,14 +304,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -360,14 +370,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -424,14 +436,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -488,14 +502,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -552,14 +568,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -616,14 +634,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -680,14 +700,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -752,7 +774,8 @@
           "juca": 0
         },
         "other": false,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
@@ -761,7 +784,8 @@
         "pin": [],
         "hide": [
           "anuraghazra/github-readme-stats"
-        ]
+        ],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -818,14 +842,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -882,14 +908,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -946,14 +974,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -1010,14 +1040,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -1074,14 +1106,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -1138,14 +1172,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -1202,14 +1238,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -1266,14 +1304,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -1330,14 +1370,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -1392,14 +1434,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -1456,14 +1500,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"
@@ -1520,14 +1566,16 @@
         "hide": [],
         "repos": {},
         "other": true,
-        "by": "commits"
+        "by": "commits",
+        "width": 100
       },
       "contributions": {
         "title": "Notable contributions",
         "count": 6,
         "open": true,
         "pin": [],
-        "hide": []
+        "hide": [],
+        "width": 100
       },
       "weekly": {
         "title": "Weekly rhythm"

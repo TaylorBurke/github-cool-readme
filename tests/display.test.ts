@@ -207,6 +207,35 @@ describe('oled cards', () => {
   it('is shown at 400 wide so two fit a row', () => {
     expect(Object.values(cardWidths({ ...DEFAULT_CONFIG, look: { ...DEFAULT_CONFIG.look, style: 'oled' } }))).toEqual(CARDS.map(() => 400));
   });
+
+  it('crops the summary without its ring, and the cards given a width, and shows them narrower to match', () => {
+    const c = parseConfig('look:\n  style: floating\ncards:\n  summary:\n    ring: none\n  languages:\n    width: 67\n  contributions:\n    width: 75\n');
+    const files = renderAll(compute(fixture(), c), c);
+    const width = (f: string) => Number(files[f].match(/<svg [^>]*width="([\d.]+)"/)![1]);
+    expect([width('summary-dark.svg'), width('languages-dark.svg'), width('contributions-dark.svg')]).toEqual([240, 303, 339]);
+    expect(files['summary-dark.svg']).not.toContain('ACTIVE');
+    expect(files['summary-dark.svg']).not.toMatch(/Active on/);
+    const shown = cardWidths(c);
+    expect([shown.summary, shown.languages, shown.contributions]).toEqual([213, 269, 301]);
+    const classic = parseConfig('cards:\n  summary:\n    ring: none\n  languages:\n    width: 67\n');
+    expect(cardWidths(classic).summary).toBe(240);
+    expect(cardWidths(classic).languages).toBe(400); // classic ignores width
+    expect(renderAll(compute(fixture(), classic), classic)['summary-dark.svg']).not.toContain('Active days');
+  });
+
+  it('drops the month, not half of it, when what happened does not fit a narrow card, and leaves out the counter', () => {
+    const style: Style = { look: look('amber', 'dark'), dots: true, grid: false, animations: true, background: null };
+    const item = { repo: 'storytold/photocraft', owner: 'storytold', stars: 82528, avatar: null, merged: 4, open: 0, lastDate: '2026-11-20' };
+    const narrow = renderDisplayContributions([item, item], 'Recent collabs', style, 100);
+    const wide = renderDisplayContributions([item, item], 'Recent collabs', style);
+    const cells = (text: string) => path(style, textCells(text, 4, 57), style.look.lit, `fill-opacity="${style.look.dim}"`);
+    expect(narrow).toContain(cells('4 PRS MERGED'));
+    const counter = (cols: number) => path(style, textCells('1/2', cols - 4 - textWidth('1/2'), 18), style.look.lit, `fill-opacity="${style.look.dim}"`);
+    expect(narrow).not.toContain(counter(100));
+    expect(wide).toContain(counter(150));
+    expect(wide).toContain(cells('4 PRS MERGED · NOV 2026'));
+    expect(textWidth('4 PRS MERGED · NOV 2026')).toBeGreaterThan(100 - 8);
+  });
 });
 
 describe('settings', () => {

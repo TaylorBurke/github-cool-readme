@@ -15,6 +15,9 @@ export const H = ROWS * PITCH; // 219
 /** The row of the title line at the top of every card. */
 export const TITLE_ROW = 3;
 
+/** Cells across a card shown at `width` percent of the usual one (cards.<card>.width). */
+export const widthCols = (width: number) => Math.round((COLS * width) / 100);
+
 export type Cell = [number, number];
 
 export interface Look {
@@ -180,19 +183,23 @@ export interface FrameOptions {
   background: string | null;
   css: string;
   body: string;
+  /** Narrower than the usual card, cropped on the right; in cells. */
+  cols?: number;
 }
 
 export function frame(o: FrameOptions): string {
   const { look: l } = o;
-  const panel = o.background ? `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="8" fill="${o.background}"/>` : '';
+  const cols = o.cols ?? COLS;
+  const width = cols * PITCH;
+  const panel = o.background ? `<rect x="0.5" y="0.5" width="${width - 1}" height="${H - 1}" rx="8" fill="${o.background}"/>` : '';
   // The unlit LEDs: one dotted line per row, faint. No masks or filters: Safari blurs those in images.
   let unlit = '';
   if (o.dots && o.grid) {
     const rows: string[] = [];
-    for (let y = PITCH / 2; y < H; y += PITCH) rows.push(`M${PITCH / 2} ${y}h${(COLS - 1) * PITCH + PITCH / 2}`);
+    for (let y = PITCH / 2; y < H; y += PITCH) rows.push(`M${PITCH / 2} ${y}h${(cols - 1) * PITCH + PITCH / 2}`);
     unlit = `<path d="${rows.join('')}" ${dotted(l.unlit)} stroke-opacity="${l.unlitOpacity}"/>`;
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-labelledby="title desc">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${H}" viewBox="0 0 ${width} ${H}" fill="none" role="img" aria-labelledby="title desc">
 <title id="title">${esc(o.title)}</title>
 <desc id="desc">${esc(o.desc)}</desc>
 <style>${o.animations ? o.css : ''}

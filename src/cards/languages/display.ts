@@ -6,29 +6,33 @@ import { COLS, H, PITCH, W, frame, keyframes, path, type Cell, type Style } from
 import { ENTER, HOLD, slideshow, type Item } from '../../display/slides.ts';
 import { fit, titleLine } from '../../display/text.ts';
 
-const BAR = { col: 4, row: 54, cols: COLS - 8, rows: 6 };
 const px = (cells: number) => cells * PITCH;
 
-export function renderDisplayLanguages(items: LanguageItem[], title: string | null, style: Style): string {
+/** `cols`: narrower than the usual card (cards.languages.width), which also leaves out the "1/6" counter. */
+export function renderDisplayLanguages(items: LanguageItem[], title: string | null, style: Style, cols = COLS): string {
   const { look } = style;
-  const header = titleLine(title, style);
+  const narrow = cols < COLS;
+  const BAR = { col: 4, row: 54, cols: cols - 8, rows: 6 };
+  const header = titleLine(title, style, cols);
   if (!items.length) {
     return frame({
-      title: title ?? 'Languages', desc: 'No language data.', ...style, css: '',
+      title: title ?? 'Languages', desc: 'No language data.', ...style, css: '', cols,
       body: header + path(style, textCells('NO DATA YET', 4, 24), look.lit),
     });
   }
 
   const slides: Item[][] = items.map((l, i) => {
     const counter = `${i + 1}/${items.length}`;
-    const counterCol = COLS - 4 - textWidth(counter);
+    const counterCol = cols - 4 - textWidth(counter);
+    const percent: Item = { text: `${l.percent.toFixed(1)}%`, col: 4, row: 32, scale: 2, shine: true };
+    if (narrow) return [{ text: fit(l.name.toUpperCase(), cols - 8), col: 4, row: 21 }, percent];
     return [
       { text: fit(l.name.toUpperCase(), counterCol - 8), col: 4, row: 21 },
       { text: counter, col: counterCol, row: 21, dim: true },
-      { text: `${l.percent.toFixed(1)}%`, col: 4, row: 32, scale: 2, shine: true },
+      percent,
     ];
   });
-  const show = slideshow('l', slides, { col: 0, row: 18, cols: COLS, rows: 31 }, style, ['push', 'wipe']);
+  const show = slideshow('l', slides, { col: 0, row: 18, cols, rows: 31 }, style, ['push', 'wipe']);
 
   // One bar for all languages: it grows or shrinks to each language's share, a dot at a time.
   const bar: Cell[] = [];
@@ -51,6 +55,7 @@ export function renderDisplayLanguages(items: LanguageItem[], title: string | nu
     title: title ?? 'Most used languages',
     desc: items.map((l) => `${l.name} ${l.percent.toFixed(1)}%`).join(', '),
     ...style,
+    cols,
     css: show.css + barCss,
     body: `<defs>${show.defs}${barDefs}</defs>\n${header}\n${show.markup}\n${barPart}`,
   });

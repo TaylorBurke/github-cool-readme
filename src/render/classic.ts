@@ -117,14 +117,17 @@ export interface CardOptions {
   /** Extra CSS, e.g. the ring keyframes that depend on the data. */
   css?: string;
   body: string;
+  /** Narrower than the usual card, cropped on the right; in the card's own units (WIDTH wide). */
+  width?: number;
 }
 
 export function card(o: CardOptions): string {
   const { theme: t, config } = o;
+  const width = o.width ?? WIDTH;
   // "solid" only comes from settings in the layout before v1.5 (legacy.ts): GitHub's page colour, the viewer's.
   const bg = config.look.background === 'none' ? 'none' : config.look.background === 'solid' ? t.background : config.look.background;
   const stroke = config.look.border ? t.border : 'none';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${WIDTH} ${CARD_HEIGHT}" fill="none" role="img" aria-labelledby="title desc">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${(width * W) / WIDTH}" height="${H}" viewBox="0 0 ${width} ${CARD_HEIGHT}" fill="none" role="img" aria-labelledby="title desc">
 <title id="title">${esc(o.title)}</title>
 <desc id="desc">${esc(o.desc)}</desc>
 <style>
@@ -137,7 +140,7 @@ export function card(o: CardOptions): string {
   .muted { fill: ${t.muted}; }
   .icon { fill: ${t.secondary}; }${config.look.animations ? ANIMATIONS : ''}${o.css ?? ''}
 </style>
-<rect x="0.5" y="0.5" width="${WIDTH - 1}" height="${CARD_HEIGHT - 1}" rx="6" fill="${bg}" stroke="${stroke}"/>
+<rect x="0.5" y="0.5" width="${width - 1}" height="${CARD_HEIGHT - 1}" rx="6" fill="${bg}" stroke="${stroke}"/>
 ${o.body}
 </svg>
 `;

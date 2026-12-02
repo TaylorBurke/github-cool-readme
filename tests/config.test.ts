@@ -61,7 +61,11 @@ describe('config', () => {
     expect(() => parseConfig('look:\n  color: pink\n')).toThrow('"look.color" must be "github", "amber", "green", "purple", "cyan", "red" or "blue"');
     expect(() => parseConfig('look:\n  background: pink\n')).toThrow('"look.background" must be none or a colour like 030506');
     expect(() => parseConfig('look:\n  background: #030506\n')).toThrow('without #');
-    expect(() => parseConfig('cards:\n  summary:\n    ring: octocat\n')).toThrow('"cards.summary.ring" must be "percent" or "github"');
+    expect(() => parseConfig('cards:\n  summary:\n    ring: octocat\n')).toThrow('"cards.summary.ring" must be "percent", "github" or "none"');
+    expect(parseConfig('cards:\n  summary:\n    ring: none\n').cards.summary.ring).toBe('none');
+    expect(() => parseConfig('cards:\n  languages:\n    width: 40\n')).toThrow('"cards.languages.width" must be from 50 to 100');
+    expect(() => parseConfig('cards:\n  contributions:\n    width: 120\n')).toThrow('"cards.contributions.width" must be from 50 to 100');
+    expect(parseConfig('cards:\n  contributions:\n    width: 75\n').cards.contributions.width).toBe(75);
   });
 
   it('reads the background as written: none, or a colour with or without #', () => {
