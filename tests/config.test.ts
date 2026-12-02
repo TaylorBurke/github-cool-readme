@@ -66,6 +66,8 @@ describe('config', () => {
     expect(() => parseConfig('cards:\n  languages:\n    width: 40\n')).toThrow('"cards.languages.width" must be from 50 to 100');
     expect(() => parseConfig('cards:\n  contributions:\n    width: 120\n')).toThrow('"cards.contributions.width" must be from 50 to 100');
     expect(parseConfig('cards:\n  contributions:\n    width: 75\n').cards.contributions.width).toBe(75);
+    expect(() => parseConfig('look:\n  size: small\n')).toThrow('"look.size" must be "full" or "readme"');
+    expect(parseConfig('look:\n  size: readme\n').look.size).toBe('readme');
   });
 
   it('reads the background as written: none, or a colour with or without #', () => {
@@ -111,7 +113,7 @@ describe('the settings from before v1.5', () => {
     expect(c.user).toBe('octo');
     expect(c.show).toEqual(['weekly', 'summary']);
     expect(c.count).toEqual({ private: true, orgs: false });
-    expect(c.look).toEqual({ style: 'classic', color: 'github', animations: false, background: 'none', border: true });
+    expect(c.look).toEqual({ style: 'classic', color: 'github', animations: false, background: 'none', border: true, size: 'full' });
     expect(c.cards.summary.ring).toBe('github');
     // Left out was the same as a weight of 0, and wins over a weight.
     expect(c.cards.languages).toMatchObject({ hide: ['PHP'], repos: { big: 0.5, juca: 0 }, other: false });

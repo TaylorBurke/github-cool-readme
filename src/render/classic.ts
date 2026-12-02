@@ -127,7 +127,7 @@ export function card(o: CardOptions): string {
   // "solid" only comes from settings in the layout before v1.5 (legacy.ts): GitHub's page colour, the viewer's.
   const bg = config.look.background === 'none' ? 'none' : config.look.background === 'solid' ? t.background : config.look.background;
   const stroke = config.look.border ? t.border : 'none';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${(width * W) / WIDTH}" height="${H}" viewBox="0 0 ${width} ${CARD_HEIGHT}" fill="none" role="img" aria-labelledby="title desc">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${config.look.size === 'readme' ? width : (width * W) / WIDTH}" height="${config.look.size === 'readme' ? CARD_HEIGHT : H}" viewBox="0 0 ${width} ${CARD_HEIGHT}" fill="none" role="img" aria-labelledby="title desc">
 <title id="title">${esc(o.title)}</title>
 <desc id="desc">${esc(o.desc)}</desc>
 <style>

@@ -48,6 +48,7 @@ export function looks(): Look[] {
     // Options that change how a card is drawn, not only what it says.
     out.push({ id: `${style}/github/none/ring-github`, config: config((c) => { c.look.style = style; c.cards.summary.ring = 'github'; }) });
     out.push({ id: `${style}/github/none/ring-none`, config: config((c) => { c.look.style = style; c.cards.summary.ring = 'none'; }) });
+    out.push({ id: `${style}/github/none/size-readme`, config: config((c) => { c.look.style = style; c.look.size = 'readme'; c.cards.summary.ring = 'none'; c.cards.languages.width = 67; }) });
     out.push({ id: `${style}/github/none/narrow`, config: config((c) => { c.look.style = style; c.cards.languages.width = 67; c.cards.contributions.width = 75; }) });
     out.push({ id: `${style}/github/none/border`, config: config((c) => { c.look.style = style; c.look.border = true; }) });
   }

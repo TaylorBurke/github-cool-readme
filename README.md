@@ -196,6 +196,8 @@ Same for `contributions`, `languages`, `weekly`, `streaks`, `about`, `repos` and
 
 A cropped card is narrower, so show it narrower too, at 400 / 450 of its own width, or the README stretches it back: the summary with `ring: none` at `width="213"` (the dot styles) or `width="240"` (classic), and a card with `width: 67` at `width="269"`, `width: 75` at `width="301"`. With those three, all three fit a row.
 
+With `look: size: readme` the cards are drawn at those sizes already, so leave `width` out. A `<picture>` can then switch a card for an empty image below a window width, and the space goes with it: put `<source media="(max-width: 1239px)" srcset="blank.svg">` first, before the dark one, with a `blank.svg` of `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"/>`. GitHub keeps width queries, and the first source that matches wins, in either theme.
+
 ## Settings
 
 `cool-readme.yml`, all optional. Defaults:
@@ -217,6 +219,8 @@ look:
   background: none        # the page shows through (amber and green go darker on light pages), or a colour
                           # without #, like 030506: the same for every viewer, the text in shades that suit it
   border: false           # classic only: a thin outline, like GitHub's boxes
+  size: full              # every card 450 wide, shown at width="400"; or readme: each card drawn at the size
+                          # it's shown (400 wide, a cropped one narrower), so the README needs no width
 
 cards:
   summary:
