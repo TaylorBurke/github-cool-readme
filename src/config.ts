@@ -46,6 +46,9 @@ export interface Config {
     background: string;
     /** classic only: a thin outline. */
     border: boolean;
+    /** full: every card 450 wide, shown at width="400" in a README. readme: each card drawn at the size it's
+     * shown, so a README needs no width, and a picture can switch to a smaller (or empty) image. */
+    size: 'full' | 'readme';
   };
   /** Each card's settings: see the card's folder in cards/. */
   cards: CardSettings;
@@ -55,7 +58,7 @@ export const DEFAULT_CONFIG: Config = {
   user: null,
   show: [...DEFAULT_CARDS],
   count: { private: true, orgs: true },
-  look: { style: 'classic', color: 'github', animations: true, background: 'none', border: false },
+  look: { style: 'classic', color: 'github', animations: true, background: 'none', border: false, size: 'full' },
   cards: Object.fromEntries(CARD_DEFS.map((c) => [c.name, c.settings])) as CardSettings,
 };
 
@@ -63,7 +66,7 @@ const SHAPE: Shape = {
   user: 'string?',
   show: 'string[]',
   count: { private: 'boolean', orgs: 'boolean' },
-  look: { style: 'string', color: 'string', animations: 'boolean', background: 'string', border: 'boolean' },
+  look: { style: 'string', color: 'string', animations: 'boolean', background: 'string', border: 'boolean', size: 'string' },
   cards: Object.fromEntries(CARD_DEFS.map((c) => [c.name, c.shape])),
 };
 
@@ -114,6 +117,7 @@ export function parseConfig(text: string): Config {
   if (!(COLORS as readonly string[]).includes(config.look.color)) {
     throw new ConfigError(`"look.color" must be ${COLORS.map((c) => `"${c}"`).join(', ').replace(/, ([^,]*)$/, ' or $1')}`);
   }
+  if (config.look.size !== 'full' && config.look.size !== 'readme') throw new ConfigError('"look.size" must be "full" or "readme"');
   for (const card of config.show) {
     if (!(CARDS as readonly string[]).includes(card)) {
       throw new ConfigError(`"show" has "${card}"; the cards are ${CARDS.join(', ')}`);

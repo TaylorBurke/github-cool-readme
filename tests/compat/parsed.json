@@ -17,7 +17,8 @@
       "color": "github",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -93,7 +94,8 @@
       "color": "github",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -159,7 +161,8 @@
       "color": "github",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -225,7 +228,8 @@
       "color": "amber",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -291,7 +295,8 @@
       "color": "green",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -357,7 +362,8 @@
       "color": "github",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -423,7 +429,8 @@
       "color": "amber",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -489,7 +496,8 @@
       "color": "amber",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -555,7 +563,8 @@
       "color": "amber",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -621,7 +630,8 @@
       "color": "amber",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -687,7 +697,8 @@
       "color": "amber",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -753,7 +764,8 @@
       "color": "github",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -829,7 +841,8 @@
       "color": "github",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -895,7 +908,8 @@
       "color": "amber",
       "animations": true,
       "background": "#0d0b07",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -961,7 +975,8 @@
       "color": "github",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -1027,7 +1042,8 @@
       "color": "green",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -1093,7 +1109,8 @@
       "color": "amber",
       "animations": true,
       "background": "#0d0b07",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -1159,7 +1176,8 @@
       "color": "github",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -1225,7 +1243,8 @@
       "color": "amber",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -1291,7 +1310,8 @@
       "color": "github",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -1357,7 +1377,8 @@
       "color": "github",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -1421,7 +1442,8 @@
       "color": "amber",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -1487,7 +1509,8 @@
       "color": "github",
       "animations": true,
       "background": "none",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {
@@ -1553,7 +1576,8 @@
       "color": "purple",
       "animations": true,
       "background": "#0b0710",
-      "border": false
+      "border": false,
+      "size": "full"
     },
     "cards": {
       "summary": {

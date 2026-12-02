@@ -223,6 +223,22 @@ describe('oled cards', () => {
     expect(renderAll(compute(fixture(), classic), classic)['summary-dark.svg']).not.toContain('Active days');
   });
 
+  it('with look.size: readme, draws each card at the size a README shows it, so it needs no width', () => {
+    const size = (style: string) => {
+      const c = parseConfig(`look:\n  style: ${style}\n  size: readme\ncards:\n  summary:\n    ring: none\n  languages:\n    width: 67\n`);
+      const files = renderAll(compute(fixture(), c), c);
+      const attrs = (f: string) => files[f].match(/<svg [^>]*width="([\d.]+)" height="([\d.]+)"/)!.slice(1).map(Number);
+      return { summary: attrs('summary-dark.svg'), languages: attrs('languages-dark.svg'), widths: cardWidths(c) };
+    };
+    const floating = size('floating');
+    expect(floating.summary).toEqual([213.33, 194.67]);
+    expect(floating.languages).toEqual([269.33, 194.67]);
+    expect(floating.widths.summary).toBe(213);
+    const classic = size('classic');
+    expect(classic.summary).toEqual([240, 195]);
+    expect(classic.languages).toEqual([400, 195]);
+  });
+
   it('drops the month, not half of it, when what happened does not fit a narrow card, and leaves out the counter', () => {
     const style: Style = { look: look('amber', 'dark'), dots: true, grid: false, animations: true, background: null };
     const item = { repo: 'storytold/photocraft', owner: 'storytold', stars: 82528, avatar: null, merged: 4, open: 0, lastDate: '2026-11-20' };

@@ -27,7 +27,7 @@ export function renderAll(model: Model, config: Config): Record<string, string> 
       const background = bg === 'none' ? null : bg === 'solid' ? l.panel : colour;
       // dotmatrix and floating: round LEDs, over the unlit ones in dotmatrix; oled: square pixels.
       const dots = config.look.style === 'dotmatrix' || config.look.style === 'floating';
-      const style: Style = { look: l, dots, grid: config.look.style === 'dotmatrix', animations: config.look.animations, background };
+      const style: Style = { look: l, dots, grid: config.look.style === 'dotmatrix', animations: config.look.animations, background, ...(config.look.size === 'readme' ? { readme: true } : {}) };
       draw = (card) => (card.display as (data: unknown, style: Style, config: Config) => string)(model[card.name], style, config);
     } else {
       draw = (card) => (card.classic as (data: unknown, theme: Theme, config: Config) => string)(model[card.name], theme, config);

@@ -171,7 +171,12 @@ export interface Style {
   animations: boolean;
   /** The fill behind the dots; null for none, so the page shows through. */
   background: string | null;
+  /** look.size: readme, the file at the size it's shown in a README (400 / 450 of it). */
+  readme?: boolean;
 }
+
+/** The size a card is shown at in a README, 400 / 450 of its file: 2 decimals, no trailing zeros. */
+export const shown = (px: number) => String(Math.round(((px * 400) / 450) * 100) / 100);
 
 export interface FrameOptions {
   title: string;
@@ -185,6 +190,7 @@ export interface FrameOptions {
   body: string;
   /** Narrower than the usual card, cropped on the right; in cells. */
   cols?: number;
+  readme?: boolean;
 }
 
 export function frame(o: FrameOptions): string {
@@ -199,7 +205,7 @@ export function frame(o: FrameOptions): string {
     for (let y = PITCH / 2; y < H; y += PITCH) rows.push(`M${PITCH / 2} ${y}h${(cols - 1) * PITCH + PITCH / 2}`);
     unlit = `<path d="${rows.join('')}" ${dotted(l.unlit)} stroke-opacity="${l.unlitOpacity}"/>`;
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${H}" viewBox="0 0 ${width} ${H}" fill="none" role="img" aria-labelledby="title desc">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${o.readme ? shown(width) : width}" height="${o.readme ? shown(H) : H}" viewBox="0 0 ${width} ${H}" fill="none" role="img" aria-labelledby="title desc">
 <title id="title">${esc(o.title)}</title>
 <desc id="desc">${esc(o.desc)}</desc>
 <style>${o.animations ? o.css : ''}
