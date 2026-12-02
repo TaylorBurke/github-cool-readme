@@ -11,7 +11,7 @@ export function fit(text: string, cols: number): string {
 }
 
 /** A card title on the title line, in the dim colour. */
-export function titleLine(title: string | null, style: Style): string {
+export function titleLine(title: string | null, style: Style, cols = COLS): string {
   const { look } = style;
-  return title ? path(style, textCells(fit(title.toUpperCase(), COLS - 8), 4, TITLE_ROW), look.lit, `fill-opacity="${look.dim}"`) : '';
+  return title ? path(style, textCells(fit(title.toUpperCase(), cols - 8), 4, TITLE_ROW), look.lit, `fill-opacity="${look.dim}"`) : '';
 }

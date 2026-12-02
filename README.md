@@ -32,7 +32,7 @@ look:
   style: classic
 ```
 
-The summary's ring is your share of active days; `ring: github` under `cards: summary:` puts the GitHub logo there instead.
+The summary's ring is your share of active days; `ring: github` under `cards: summary:` puts the GitHub logo there instead, and `ring: none` leaves it out, cropping the card to the stats.
 
 <p align="center">
 <picture>
@@ -194,6 +194,8 @@ To turn the cards off, run it and turn every card off. They're taken out of your
 
 Same for `contributions`, `languages`, `weekly`, `streaks`, `about`, `repos` and `downloads`. Show every card at `width="400"`: two fit a row, and on a narrow screen they stack. Every card is 450 by 219, in every style, so they all show as 400 by 195.
 
+A cropped card is narrower, so show it narrower too, at 400 / 450 of its own width, or the README stretches it back: the summary with `ring: none` at `width="213"` (the dot styles) or `width="240"` (classic), and a card with `width: 67` at `width="269"`, `width: 75` at `width="301"`. With those three, all three fit a row.
+
 ## Settings
 
 `cool-readme.yml`, all optional. Defaults:
@@ -219,7 +221,8 @@ look:
 cards:
   summary:
     title: null           # small, on the header line
-    ring: percent         # or github: the GitHub logo in the ring, the percentage in the title
+    ring: percent         # or github: the GitHub logo in the ring, the percentage in the title;
+                          # or none: no ring and no active days, the card cropped to the stats
   languages:
     title: Most used languages   # null hides it
     count: 6              # up to 6, "Other" included
@@ -227,12 +230,14 @@ cards:
     repos: {}             # weight per repo, "repo" for your own, "owner/repo" otherwise; 0 leaves it out
     other: true           # fold the rest into "Other"; false: the shown ones share 100%
     by: commits           # or size: raw code size in your and your orgs' repos you committed to, forks left out
+    width: 100            # percent of the usual card, 50 to 100, on the dot styles; narrower leaves out the "1/6"
   contributions:
     title: Notable contributions
     count: 6              # 3 in view at a time; the rest scroll past in a loop
     open: true            # open pull requests count too, not only merged ones
     pin: []               # shown first; pull requests closed without merging never count
     hide: []
+    width: 100            # as for languages; when what happened doesn't fit, the month is left out
   weekly:
     title: Weekly rhythm
   streaks:

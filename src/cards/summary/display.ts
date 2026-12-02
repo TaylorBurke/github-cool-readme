@@ -1,4 +1,5 @@
-// Summary as a pinball-style display: the activity ring stays on, the stats take turns.
+// Summary as a pinball-style display: the activity ring stays on, the stats take turns. With ring: none,
+// there's no ring and the card is cropped to the stats.
 
 import { createRequire } from 'node:module';
 import type { SummaryModel } from './data.ts';
@@ -12,6 +13,7 @@ const octicons = require('@primer/octicons/build/data.json') as Record<string, {
 /** The GitHub mark's outline (24 x 24 units), from the Octicons we already use for the classic cards. */
 const MARK = octicons['mark-github'].heights['24'].path.match(/ d="([^"]+)"/)![1];
 const LOGO = 35; // cells across; the ring's inside is 43
+export const STATS = 80; // cells across the stats take; with ring: none, the card is cropped to them
 
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 const px = (cells: number) => cells * PITCH;
@@ -28,7 +30,15 @@ export function renderDisplaySummary(m: SummaryModel, style: Style): string {
     { text: fmt(s.year), col: 4, row: 23, scale: 2, shine: true },
     { text: `TOTAL ${fmt(s.total)}`, col: 4, row: 45, dim: true },
   ]);
-  const show = slideshow('a', slides, { col: 0, row: 1, cols: 80, rows: 71 }, style); // every effect
+  const show = slideshow('a', slides, { col: 0, row: 1, cols: STATS, rows: 71 }, style); // every effect
+  const statsDesc = stats.map((s) => `${s.label}: ${s.year} in the last 12 months, ${s.total} in total.`);
+  if (m.ring === 'none') {
+    return frame({
+      title: 'GitHub stats', desc: statsDesc.join(' '), ...style, cols: STATS,
+      css: show.css,
+      body: `<defs>${show.defs}</defs>\n${show.markup}`,
+    });
+  }
 
   // The ring: always on, filling up once to the share of active days. Its title is above it.
   const cx = 113.5;
@@ -55,7 +65,7 @@ export function renderDisplaySummary(m: SummaryModel, style: Style): string {
     centre;
 
   const desc = [
-    ...stats.map((s) => `${s.label}: ${s.year} in the last 12 months, ${s.total} in total.`),
+    ...statsDesc,
     `Active on ${m.activity.percent}% of the last 12 months.`,
   ].join(' ');
   return frame({

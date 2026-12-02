@@ -1,9 +1,11 @@
 import { CARD_DEFS, type CardDefs } from '../cards/index.ts';
 import { CARDS, type Config } from '../config.ts';
 import type { Model } from '../compute.ts';
-import { look, type Style } from '../display/dmd.ts';
+import { COLS, look, widthCols, type Style } from '../display/dmd.ts';
+import { STATS } from '../cards/summary/display.ts';
+import { CROPPED } from '../cards/summary/classic.ts';
 import { surfaceOf, type Mode } from '../palette.ts';
-import { themeFor, type Theme } from './classic.ts';
+import { WIDTH, themeFor, type Theme } from './classic.ts';
 
 /**
  * File name -> SVG, one light and one dark variant of each card in `config.show`, in the usual
@@ -35,7 +37,14 @@ export function renderAll(model: Model, config: Config): Record<string, string> 
   return files;
 }
 
-/** The width each card is shown at in a README: 400, so two fit a row. Every card is 450 wide, scaled. */
-export function cardWidths(_config: Config): Record<string, number> {
-  return Object.fromEntries(CARDS.map((card) => [card, 400]));
+/** The width each card is shown at in a README: 400, so two fit a row. Every card is 450 wide, scaled;
+ * a cropped one (summary with ring: none, a width under 100 on the dot styles) is shown narrower to match. */
+export function cardWidths(config: Config): Record<string, number> {
+  const display = config.look.style !== 'classic';
+  const percent = (card: string): number => {
+    if (card === 'summary' && config.cards.summary.ring === 'none') return display ? (STATS / COLS) * 100 : (CROPPED / WIDTH) * 100;
+    if (display && (card === 'languages' || card === 'contributions')) return (widthCols(config.cards[card].width) / COLS) * 100;
+    return 100;
+  };
+  return Object.fromEntries(CARDS.map((card) => [card, Math.round(4 * percent(card))]));
 }

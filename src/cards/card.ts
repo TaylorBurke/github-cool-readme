@@ -6,7 +6,7 @@ import type { Counted } from '../compute.ts';
 import type { Config } from '../config.ts';
 import type { Style } from '../display/dmd.ts';
 import type { Theme } from '../render/classic.ts';
-import type { Shape } from '../shape.ts';
+import { ConfigError, type Shape } from '../shape.ts';
 
 export interface CardDef<Name extends string, Settings, Data> {
   /** Its name in show: and under cards:, and its files': <name>-light.svg, <name>-dark.svg. */
@@ -27,4 +27,9 @@ export interface CardDef<Name extends string, Settings, Data> {
   classic: (data: Data, theme: Theme, config: Config) => string;
   /** The card as a display: dot matrix or OLED. */
   display: (data: Data, style: Style, config: Config) => string;
+}
+
+/** A card's `width` setting: percent of the usual card, 50 to 100. */
+export function checkWidth(card: string, width: number): void {
+  if (width < 50 || width > 100) throw new ConfigError(`"cards.${card}.width" must be from 50 to 100 (percent of the usual card)`);
 }

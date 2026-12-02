@@ -13,6 +13,7 @@ const ICONS: Record<CountKey, IconName> = {
 
 const ROW = 28;
 const COL = 222; // right edge of the numbers: the year's and the all-time ones take turns there
+export const CROPPED = 240; // with ring: none, the card is cropped to the table, just right of the numbers
 const RING_X = 306; // centred in the space right of the numbers
 const STILL = 3.5; // seconds each of the two stays still, as long as a page of the contributions card
 const HALF_FLIP = 0.18; // seconds to fold one away, and again to unfold the other
@@ -26,6 +27,7 @@ export function renderSummary(m: SummaryModel, theme: Theme, config: Config): st
     { icon: 'star' as IconName, label: 'Stars earned', last12: formatNumber(m.stars.last12Months), all: formatNumber(m.stars.allTime) },
   ];
   const tableTop = CONTENT_TOP;
+  const noRing = m.ring === 'none';
 
   // One column of numbers, the last 12 months and all time in turn; without animations, all time.
   const turns = config.look.animations;
@@ -38,7 +40,7 @@ export function renderSummary(m: SummaryModel, theme: Theme, config: Config): st
     (m.title ? headerText(m.title, PAD) : '') +
     year(0, headerText('Year', COL, 'end')) +
     allTime(0, headerText('All time', COL, 'end')) +
-    headerText(`${m.ring === 'github' ? `${m.activity.percent}% ` : ''}Active days`, RING_X, 'middle');
+    (noRing ? '' : headerText(`${m.ring === 'github' ? `${m.activity.percent}% ` : ''}Active days`, RING_X, 'middle'));
 
   const body = rows
     .map((r, i) =>
@@ -56,11 +58,11 @@ export function renderSummary(m: SummaryModel, theme: Theme, config: Config): st
     .join('\n');
 
   // Activity ring: share of days with at least one contribution. Its caption sits on the header
-  // line, and the ring is centred on the rows below it.
+  // line, and the ring is centred on the rows below it. ring: none leaves both out.
   const cy = tableTop + ((rows.length - 1) * ROW) / 2 + 10;
   const circumference = 2 * Math.PI * RADIUS;
   const offset = circumference * (1 - m.activity.percent / 100);
-  const ring = `
+  const ring = noRing ? '' : `
 <circle cx="${RING_X}" cy="${cy}" r="${RADIUS}" stroke="${theme.track}" stroke-width="7" fill="none"/>
 <circle class="ring" cx="${RING_X}" cy="${cy}" r="${RADIUS}" stroke="${theme.accent}" stroke-width="7" fill="none" stroke-linecap="round"
   stroke-dasharray="${circumference.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" transform="rotate(-90 ${RING_X} ${cy})"/>
@@ -80,7 +82,7 @@ ${
   const css =
     `\n  .logo { fill: ${theme.text}; }` +
     (turns
-      ? `\n  @keyframes ring { from { stroke-dashoffset: ${circumference.toFixed(2)}; } }` +
+      ? (noRing ? '' : `\n  @keyframes ring { from { stroke-dashoffset: ${circumference.toFixed(2)}; } }`) +
         `\n  .year, .all { transform-box: fill-box; transform-origin: center; }` +
         `\n  .year { opacity: 0; animation: year ${cycle} both; }` +
         `\n  .all { animation: all ${cycle} both; }` +
@@ -93,7 +95,7 @@ ${
   const desc = [
     ...m.rows.map((r) => `${r.label}: ${r.last12Months} in the last 12 months, ${r.allTime} all time.`),
     `Stars earned: ${m.stars.last12Months} in the last 12 months, ${m.stars.allTime} all time.`,
-    `Active on ${m.activity.activeDays} of the last ${m.activity.totalDays} days (${m.activity.percent}%).`,
+    ...(noRing ? [] : [`Active on ${m.activity.activeDays} of the last ${m.activity.totalDays} days (${m.activity.percent}%).`]),
   ].join(' ');
 
   return card({
@@ -103,5 +105,6 @@ ${
     config,
     css,
     body: header + '\n' + body + ring,
+    ...(noRing ? { width: CROPPED } : {}),
   });
 }
